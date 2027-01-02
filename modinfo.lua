@@ -1,11 +1,11 @@
 return {
-	name = "Beyond All Reason",
-	description = "Beyond All Reason",
-	shortName = "BYAR", -- 'BAR' is used by original bar project still
-	version = "$VERSION",
-	mutator = "Official",
-	game = "Beyond All Reason",
-	shortGame = "BYAR",
+	name = "BAR-TR-Steampunk",
+	description = "BAR-TR-Steampunk (Beyond All Reason tabanlı Türkçe Steampunk topluluk çatalı)",
+	shortName = "BARTRSP",
+	version = "0.1.0-mvp",
+	mutator = "Community-TR-Steampunk",
+	game = "BAR-TR-Steampunk",
+	shortGame = "BARTRSP",
 	modtype = 1,
-	url = "https://www.beyondallreason.info",
+	url = "https://gitmuhammedalbayrak.github.io/Beyond-All-Reason/",
 }

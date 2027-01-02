@@ -1,0 +1,95 @@
+name: Release BAR-TR-Steampunk
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Sürüm etiketi (ör. 0.1.0-mvp)"
+        required: false
+        default: "0.1.0-mvp"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Validate, Package & Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine version
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.version }}" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+          elif [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="0.1.0-mvp"
+          fi
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "tag=v${VERSION}" >> "${GITHUB_OUTPUT}"
+
+      - name: Install build and validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends lua5.1 jq shellcheck zip unzip
+
+      - name: Run validation checks
+        run: |
+          python3 scripts/validate_i18n.py
+          python3 scripts/apply_localization.py --check
+          python3 -m py_compile \
+            scripts/apply_localization.py \
+            scripts/validate_i18n.py \
+            scripts/tint_textures.py \
+            multiplayer/checksum.py
+          jq empty data/names_map.json
+          bash -n \
+            scripts/host_match.sh \
+            packaging/build_package.sh \
+            packaging/fedora/install-fedora.sh
+          shellcheck -S warning \
+            scripts/host_match.sh \
+            packaging/build_package.sh \
+            packaging/fedora/install-fedora.sh
+          luac5.1 -p \
+            modinfo.lua \
+            gamedata/sidedata.lua \
+            luaui/main.lua \
+            luaui/Widgets/locale_manager.lua \
+            luaui/Widgets/tweakdefs_unit_translations.lua \
+            luaui/Widgets/gui_chat.lua \
+            luaui/configs/steampunk_theme.lua
+
+      - name: Build release package
+        run: bash packaging/build_package.sh --version "${{ steps.meta.outputs.version }}"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "BAR-TR-Steampunk ${{ steps.meta.outputs.version }}"
+          generate_release_notes: false
+          body: |
+            ## BAR-TR-Steampunk `${{ steps.meta.outputs.version }}`
+
+            Beyond All Reason (BAR) tabanlı, **Türkçe Steampunk** topluluk çatalının bu sürümü şunları içerir:
+
+            - **Merkezi Türkçe yerelleştirme (`language/tr/*.json`)** ve `data/names_map.json` terim yönetimi
+            - **İki fraksiyon görünen ad katmanı:** **Türkler** (`arm` — bakır/bronz/koyu turkuaz) ve **Siyonistler** (`cor` — pirinç/eskitilmiş altın/gümüşi beyaz); oyun dengesi ve 3B geometri %100 korunur
+            - **Canlı dil değişimi (`tr` ↔ `en`)**: `/lang tr`, `/lang en`, `/lang reload`, `/lang audit`
+            - **Opsiyonel Steampunk UI paleti** ve doku renklendirme aracı
+            - **Özel LAN/IP multiplayer** başlatıcı betikleri (`host_match.sh` / `host_match.ps1`)
+            - **Fedora Linux & Windows 11** kurucuları ve `SHA256SUMS.txt` doğrulama manifesti
+
+            > **Not:** Bu paket Recoil Engine ikili dosyalarını içermez; lisans ayrıntıları için `THIRD_PARTY_NOTICES.md` dosyasına bakınız.
+            > Kurulum kılavuzu: https://gitmuhammedalbayrak.github.io/Beyond-All-Reason/
+          files: |
+            dist/*
+            dist/multiplayer/*

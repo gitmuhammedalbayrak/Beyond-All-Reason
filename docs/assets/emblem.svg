@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="BAR-TR-Steampunk Amblemi">
+  <defs>
+    <linearGradient id="copperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d49354" />
+      <stop offset="50%" stop-color="#B87333" />
+      <stop offset="100%" stop-color="#6e4219" />
+    </linearGradient>
+    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2c683" />
+      <stop offset="55%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#7c6028" />
+    </linearGradient>
+    <radialGradient id="coreGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1a7696" />
+      <stop offset="65%" stop-color="#0E4D64" />
+      <stop offset="100%" stop-color="#092734" />
+    </radialGradient>
+  </defs>
+
+  <!-- Outer steampunk gear (12 teeth) -->
+  <g fill="url(#copperGrad)" stroke="#2b1b0e" stroke-width="2" stroke-linejoin="round">
+    <path d="
+      M 58 6 L 70 6 L 72 19 A 44 44 0 0 1 83 23 L 94 15 L 103 24 L 95 35
+      A 44 44 0 0 1 100 46 L 113 48 L 113 60 L 100 62
+      A 44 44 0 0 1 95 73 L 103 84 L 94 93 L 83 85
+      A 44 44 0 0 1 72 89 L 70 102 L 58 102 L 56 89
+      A 44 44 0 0 1 45 85 L 34 93 L 25 84 L 33 73
+      A 44 44 0 0 1 28 62 L 15 60 L 15 48 L 28 46
+      A 44 44 0 0 1 33 35 L 25 24 L 34 15 L 45 23
+      A 44 44 0 0 1 56 19 Z" transform="translate(0, 10)" />
+  </g>
+
+  <!-- Recessed dark iron ring -->
+  <circle cx="64" cy="64" r="39" fill="#1b1713" stroke="url(#brassGrad)" stroke-width="3.5" />
+
+  <!-- Rivets on brass bezel -->
+  <g fill="#e2c683" stroke="#3c2d13" stroke-width="0.8">
+    <circle cx="64" cy="25" r="2.2" />
+    <circle cx="91.5" cy="36.5" r="2.2" />
+    <circle cx="103" cy="64" r="2.2" />
+    <circle cx="91.5" cy="91.5" r="2.2" />
+    <circle cx="64" cy="103" r="2.2" />
+    <circle cx="36.5" cy="91.5" r="2.2" />
+    <circle cx="25" cy="64" r="2.2" />
+    <circle cx="36.5" cy="36.5" r="2.2" />
+  </g>
+
+  <!-- Dark turquoise compass core -->
+  <circle cx="64" cy="64" r="31" fill="url(#coreGrad)" stroke="#07212b" stroke-width="2" />
+
+  <!-- Subtle compass crosshairs -->
+  <g stroke="#dce3ea" stroke-opacity="0.28" stroke-width="1.2">
+    <line x1="64" y1="35" x2="64" y2="93" />
+    <line x1="35" y1="64" x2="93" y2="64" />
+  </g>
+
+  <!-- Twin tactical chevron + compass needle -->
+  <polygon points="64,34 74,60 64,54 54,60" fill="url(#brassGrad)" stroke="#241908" stroke-width="1.2" stroke-linejoin="round" />
+  <polygon points="64,94 74,68 64,74 54,68" fill="#dce3ea" stroke="#13293d" stroke-width="1.2" stroke-linejoin="round" opacity="0.92" />
+  <path d="M 46 66 L 64 52 L 82 66 L 78 72 L 64 61 L 50 72 Z" fill="url(#copperGrad)" stroke="#1b1713" stroke-width="1.4" stroke-linejoin="round" />
+
+  <!-- Center brass pin -->
+  <circle cx="64" cy="64" r="5.5" fill="url(#brassGrad)" stroke="#1b1713" stroke-width="1.5" />
+  <circle cx="64" cy="64" r="2" fill="#0E4D64" />
+</svg>

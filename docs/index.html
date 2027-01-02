@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BAR-TR-Steampunk — Türkçe Steampunk Topluluk Çatalı</title>
+  <meta
+    name="description"
+    content="Beyond All Reason tabanlı Türkçe yerelleştirmeli, canlı dil değişimi ve opsiyonel Steampunk paleti sunan açık kaynaklı topluluk çatalı."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#ust">
+        <img class="brand-emblem" src="assets/emblem.svg" alt="BAR-TR-Steampunk Amblemi" width="38" height="38" />
+        <span>BAR-TR-<span class="brand-sub">Steampunk</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false">Menü</button>
+      <nav aria-label="Ana gezinme">
+        <ul class="nav-links">
+          <li><a href="#fraksiyonlar">Fraksiyonlar</a></li>
+          <li><a href="#ozellikler">Özellikler</a></li>
+          <li><a href="#kurulum">Kurulum</a></li>
+          <li><a href="#multiplayer">Multiplayer</a></li>
+          <li><a href="https://github.com/gitmuhammedalbayrak/Beyond-All-Reason" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ust">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="version-badge">v0.1.0-mvp · Açık Kaynak Topluluk Çatalı</div>
+          <h1>
+            Türkçe Steampunk<br />
+            <span class="accent">Gerçek Zamanlı Strateji</span>
+          </h1>
+          <p class="hero-lead">
+            <strong>BAR-TR-Steampunk</strong>, Beyond All Reason (BAR) tabanlı; merkezi Türkçe yerelleştirme,
+            oyun içi canlı dil değişimi (<code>tr ↔ en</code>), opsiyonel Steampunk renk paleti ve
+            özel LAN/IP multiplayer araçları sunan izole bir topluluk sürümüdür.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/gitmuhammedalbayrak/Beyond-All-Reason/releases/latest" rel="noopener noreferrer">
+              Fedora Linux İndir
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/gitmuhammedalbayrak/Beyond-All-Reason/releases/latest" rel="noopener noreferrer">
+              Windows 11 İndir
+            </a>
+          </div>
+          <p class="hero-note">
+            Paket kimliği: <code>bar-tr-steampunk</code> (<code>BARTRSP</code>) · Resmî BAR kurulumunuzdan tamamen ayrı dizine kurulur.
+          </p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <img class="hero-emblem-lg" src="assets/emblem.svg" alt="" width="170" height="170" />
+          <div class="hero-meta">
+            <strong>Türkler</strong> vs <strong>Siyonistler</strong><br />
+            Bakır &amp; Turkuaz · Pirinç &amp; Gümüşi Beyaz
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fraksiyonlar" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">İki Fraksiyon · Görsel ve Anlatım Katmanı</div>
+          <h2>Fraksiyon Eşlemesi</h2>
+          <p>
+            Motor, yapay zekâ ve startscript uyumluluğunu korumak için teknik kimlikler korunur;
+            yeni isimler görünen ad (<code>displayName</code>) ve <code>i18n</code> katmanında sunulur.
+          </p>
+        </div>
+
+        <div class="faction-grid">
+          <article class="faction-card faction-arm">
+            <div class="faction-top">
+              <h3>Türkler</h3>
+              <span class="faction-id">arm · Armada</span>
+            </div>
+            <p class="faction-role">
+              Taktiksel incelik, hızlı manevra ve hassas mühendislik vurgusunu bakır/bronz
+              ve koyu turkuaz Steampunk tonlarıyla yansıtır.
+            </p>
+            <div class="swatches" aria-label="Türkler renk paleti">
+              <span class="swatch"><span class="swatch-dot" style="background:#B87333"></span>Bakır #B87333</span>
+              <span class="swatch"><span class="swatch-dot" style="background:#8C5A2B"></span>Bronz #8C5A2B</span>
+              <span class="swatch"><span class="swatch-dot" style="background:#0E4D64"></span>Turkuaz #0E4D64</span>
+            </div>
+          </article>
+
+          <article class="faction-card faction-cor">
+            <div class="faction-top">
+              <h3>Siyonistler</h3>
+              <span class="faction-id">cor · Cortex</span>
+            </div>
+            <p class="faction-role">
+              Ağır ateş gücü, dayanıklı zırh ve endüstriyel kuşatma anlayışını pirinç,
+              eskitilmiş altın ve gümüşi beyaz tonlarla öne çıkarır.
+            </p>
+            <div class="swatches" aria-label="Siyonistler renk paleti">
+              <span class="swatch"><span class="swatch-dot" style="background:#C5A059"></span>Pirinç #C5A059</span>
+              <span class="swatch"><span class="swatch-dot" style="background:#A6843E"></span>Altın #A6843E</span>
+              <span class="swatch"><span class="swatch-dot" style="background:#DCE3EA"></span>Gümüşi #DCE3EA</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="invariant-callout">
+          <strong>%100 Denge ve Geometri Korunumu:</strong> Birim istatistikleri, HP, hasar, maliyet,
+          fizik motoru ve 3B model geometrisi (<code>units/</code>, <code>weapons/</code>,
+          <code>unitbasedefs/</code>, <code>objects3d/</code>) üzerinde <strong>hiçbir değişiklik yapılmaz</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section id="ozellikler" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">MVP Özellikleri</div>
+          <h2>Öne Çıkan Yenilikler</h2>
+          <p>Hafif, denetlenebilir ve topluluk katkısına açık mimari.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">TR</div>
+            <h3>Merkezi Türkçe i18n</h3>
+            <p>
+              <code>language/tr/*.json</code> ve <code>data/names_map.json</code> ile tek merkezden yönetilen,
+              otomatik doğrulamalı Türkçe terimler ve arayüz çevirileri.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⇄</div>
+            <h3>Canlı Dil Değişimi</h3>
+            <p>
+              Oyunu yeniden başlatmadan <code>WG.LocaleManager</code> ve sohbet komutlarıyla
+              <code>tr</code> ↔ <code>en</code> arasında anında geçiş yapın.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚙</div>
+            <h3>Opsiyonel Steampunk Palet</h3>
+            <p>
+              <code>steampunk_theme.lua</code> varsayılan olarak güvenle kapalıdır; istediğinizde
+              koyu pirinç/bakır arayüz teması ve doku tonlama aracını etkinleştirin.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">IP</div>
+            <h3>Özel LAN/IP Multiplayer</h3>
+            <p>
+              <code>host_match.sh</code> / <code>host_match.ps1</code> ve deterministik SHA-256
+              sürüm doğrulamasıyla arkadaşlarınızla doğrudan maç kurun.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kurulum" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">İzole Kullanıcı Kurulumu</div>
+          <h2>Kurulum ve Bütünlük Doğrulama</h2>
+          <p>
+            En son sürüm arşivlerini GitHub Releases sayfasından indirin ve kurucuyu çalıştırın.
+            Paket Recoil Engine ikili dosyalarını içermez; uyumlu motoru ayrıca kurmalısınız.
+          </p>
+        </div>
+
+        <div class="tabs">
+          <div class="tab-list" role="tablist" aria-label="İşletim sistemi kurulum sekmeleri">
+            <button
+              id="tab-fedora"
+              class="tab-btn"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-fedora"
+              tabindex="0"
+            >
+              Fedora Linux
+            </button>
+            <button
+              id="tab-windows"
+              class="tab-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-windows"
+              tabindex="-1"
+            >
+              Windows 11
+            </button>
+          </div>
+
+          <div id="panel-fedora" class="tab-panel" role="tabpanel" aria-labelledby="tab-fedora">
+            <h3>1. SHA-256 Doğrulaması ve Kurulum</h3>
+            <p>
+              <code>bar-tr-steampunk-0.1.0-mvp.sdz</code>, <code>install-fedora.sh</code> ve
+              <code>SHA256SUMS.txt</code> dosyalarını aynı klasöre indirin:
+            </p>
+            <div class="code-block">
+              <button class="copy-btn" type="button">Kopyala</button>
+              <pre><code>sha256sum -c SHA256SUMS.txt --ignore-missing &amp;&amp; chmod +x install-fedora.sh &amp;&amp; ./install-fedora.sh --package bar-tr-steampunk-0.1.0-mvp.sdz --sha256 SHA256SUMS.txt</code></pre>
+            </div>
+
+            <h3 class="step-title">2. Kaldırma (İsteğe Bağlı)</h3>
+            <p>Yalnızca paketi kaldırmak veya ayarlarla birlikte tamamen silmek için:</p>
+            <div class="code-block">
+              <button class="copy-btn" type="button">Kopyala</button>
+              <pre><code>./install-fedora.sh --uninstall --purge</code></pre>
+            </div>
+          </div>
+
+          <div id="panel-windows" class="tab-panel" role="tabpanel" aria-labelledby="tab-windows" hidden>
+            <h3>1. SHA-256 Doğrulaması</h3>
+            <p>PowerShell üzerinde indirdiğiniz <code>.sdz</code> arşivinin özetini kontrol edin:</p>
+            <div class="code-block">
+              <button class="copy-btn" type="button">Kopyala</button>
+              <pre><code>Get-FileHash .\bar-tr-steampunk-0.1.0-mvp.sdz -Algorithm SHA256</code></pre>
+            </div>
+
+            <h3 class="step-title">2. Kullanıcı Seviyesi Kurulum</h3>
+            <p>Yönetici yetkisi gerektirmeden <code>%LOCALAPPDATA%\bar-tr-steampunk</code> altına kurun:</p>
+            <div class="code-block">
+              <button class="copy-btn" type="button">Kopyala</button>
+              <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\install-windows.ps1 -PackagePath .\bar-tr-steampunk-0.1.0-mvp.sdz -Sha256 .\SHA256SUMS.txt</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="multiplayer" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Oyun İçi Komutlar &amp; Maç Kurma</div>
+          <h2>Canlı Dil Değişimi ve LAN/IP Multiplayer</h2>
+          <p>Hızlı referans komutları ve doğrudan bağlantı başlangıcı.</p>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel-card">
+            <h3>Sohbet Dil Komutları</h3>
+            <p>
+              Ayarlar menüsünden dil seçebileceğiniz gibi oyun içi sohbetten de anında
+              komut çalıştırabilirsiniz:
+            </p>
+            <table class="cmd-table">
+              <thead>
+                <tr>
+                  <th>Komut</th>
+                  <th>İşlev</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>/lang tr</code></td>
+                  <td>Arayüzü Türkçe olarak ayarlar</td>
+                </tr>
+                <tr>
+                  <td><code>/lang en</code></td>
+                  <td>Arayüzü İngilizce olarak ayarlar</td>
+                </tr>
+                <tr>
+                  <td><code>/lang reload</code></td>
+                  <td>Aktif dil dosyalarını yeniden yükler</td>
+                </tr>
+                <tr>
+                  <td><code>/lang audit</code></td>
+                  <td>Sabit kodlu (hardcoded) metin denetimini raporlar</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel-card">
+            <h3>Hızlı LAN / IP Maç Başlatma</h3>
+            <p>
+              Sunucu ve istemci aynı <code>multiplayer/checksum.json</code> kısa özetini
+              kullanmalıdır. Maç kurmak için:
+            </p>
+            <p><strong>Fedora Linux:</strong></p>
+            <div class="code-block">
+              <button class="copy-btn" type="button">Kopyala</button>
+              <pre><code>bash scripts/host_match.sh --port 8452</code></pre>
+            </div>
+            <p class="step-title"><strong>Windows 11 (PowerShell):</strong></p>
+            <div class="code-block">
+              <button class="copy-btn" type="button">Kopyala</button>
+              <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\host_match.ps1 -Port 8452</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">
+        <strong>Lisans ve Sorumluluk Reddi:</strong> BAR-TR-Steampunk kaynak kodu ve katkıları aksi belirtilmedikçe
+        <code>GPL-2.0-or-later</code> lisansı altındadır. Sanat/ses/3B varlık lisansları için
+        <code>THIRD_PARTY_NOTICES.md</code> dosyasına bakınız. Bu proje bağımsız bir topluluk çatalıdır;
+        resmî Beyond All Reason projesiyle bağlantılı değildir ve onun tarafından desteklenmez.
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com/gitmuhammedalbayrak/Beyond-All-Reason/releases/latest" rel="noopener noreferrer">Sürümler</a>
+        <a href="https://github.com/gitmuhammedalbayrak/Beyond-All-Reason/blob/add-turkish-localization/THIRD_PARTY_NOTICES.md" rel="noopener noreferrer">THIRD_PARTY_NOTICES.md</a>
+        <a href="https://github.com/gitmuhammedalbayrak/Beyond-All-Reason" rel="noopener noreferrer">Kaynak Kod</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

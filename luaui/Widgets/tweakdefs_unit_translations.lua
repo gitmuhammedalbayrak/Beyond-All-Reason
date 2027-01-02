@@ -13,7 +13,7 @@ function widget:GetInfo()
 end
 
 local function updateTranslations()
-	local currentLanguage = Spring.GetConfigString("language", "en")
+	local currentLanguage = Spring.GetConfigString("language", "tr")
 	-- English too: unit names are looked up in English when language_english_unit_names is on,
 	-- and English is the fallback for missing keys
 	local languages = currentLanguage == "en" and { "en" } or { currentLanguage, "en" }

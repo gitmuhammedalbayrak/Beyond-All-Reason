@@ -9,3 +9,18 @@
 /recoil-lua-library
 /lux.toml
 /.busted
+
+# BAR-TR-Steampunk non-runtime tooling, docs, and packaging files
+/docs
+/packaging
+/multiplayer
+/data
+/.github
+/dist
+/CHANGELOG.md
+/THIRD_PARTY_NOTICES.md
+/scripts/apply_localization.py
+/scripts/validate_i18n.py
+/scripts/tint_textures.py
+/scripts/host_match.sh
+/scripts/host_match.ps1

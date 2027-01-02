@@ -480,7 +480,7 @@ local function refreshGivecatAutocompleteFilters()
 		table.sort(autocompleteGivecatFilters.configParams)
 	end
 
-	local language = Spring.GetConfigString("language", "en")
+	local language = Spring.GetConfigString("language", "tr")
 	local interfaceFile = VFS.LoadFile("language/" .. language .. "/interface.json")
 		or VFS.LoadFile("language/en/interface.json")
 	clearAutocompleteSource("engine")

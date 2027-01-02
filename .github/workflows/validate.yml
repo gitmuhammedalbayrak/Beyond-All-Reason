@@ -1,0 +1,60 @@
+name: Validate BAR-TR-Steampunk
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: i18n, Script & Lua Syntax Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends lua5.1 jq shellcheck
+
+      - name: Validate Turkish i18n data
+        run: python3 scripts/validate_i18n.py
+
+      - name: Check localization idempotency
+        run: python3 scripts/apply_localization.py --check
+
+      - name: Compile-check Python scripts
+        run: |
+          python3 -m py_compile \
+            scripts/apply_localization.py \
+            scripts/validate_i18n.py \
+            scripts/tint_textures.py \
+            multiplayer/checksum.py
+
+      - name: Validate names_map.json
+        run: jq empty data/names_map.json
+
+      - name: Check shell scripts syntax and ShellCheck
+        run: |
+          bash -n \
+            scripts/host_match.sh \
+            packaging/build_package.sh \
+            packaging/fedora/install-fedora.sh
+          shellcheck -S warning \
+            scripts/host_match.sh \
+            packaging/build_package.sh \
+            packaging/fedora/install-fedora.sh
+
+      - name: Parse-check Lua files (Lua 5.1)
+        run: |
+          luac5.1 -p \
+            modinfo.lua \
+            gamedata/sidedata.lua \
+            luaui/main.lua \
+            luaui/Widgets/locale_manager.lua \
+            luaui/Widgets/tweakdefs_unit_translations.lua \
+            luaui/Widgets/gui_chat.lua \
+            luaui/configs/steampunk_theme.lua

@@ -1,0 +1,349 @@
+{
+  "meta": {
+    "package": "bar-tr-steampunk",
+    "version": "0.1.0-mvp",
+    "default_locale": "tr",
+    "fallback_locale": "en"
+  },
+  "factions": {
+    "arm": {
+      "tr": "Türkler",
+      "en": "Turks",
+      "short_tr": "Türk",
+      "desc_tr": "Bakır ve bronz çarklı taktiksel incelikle düşmanlarını alt et"
+    },
+    "cor": {
+      "tr": "Siyonistler",
+      "en": "Zionists",
+      "short_tr": "Siyonist",
+      "desc_tr": "Pirinç ve eskitilmiş altın zırhlı kaba kuvvetle düşmanlarını ez"
+    }
+  },
+  "terminology_rules": [
+    {"pattern": "\\b(?:Armada|Türkler) Komutanı\\b", "replacement": "Türk Komutanı", "flags": ""},
+    {"pattern": "\\b(?:Cortex|Siyonistler) Komutanı\\b", "replacement": "Siyonist Komutanı", "flags": ""},
+    {"pattern": "\\bArmada['’]nın\\b", "replacement": "Türklerin", "flags": ""},
+    {"pattern": "\\bArmada['’]ya\\b", "replacement": "Türklere", "flags": ""},
+    {"pattern": "\\bArmada['’]yı\\b", "replacement": "Türkleri", "flags": ""},
+    {"pattern": "\\bArmada['’]da\\b", "replacement": "Türklerde", "flags": ""},
+    {"pattern": "\\bArmada['’]dan\\b", "replacement": "Türklerden", "flags": ""},
+    {"pattern": "\\bArmada['’]yla\\b", "replacement": "Türklerle", "flags": ""},
+    {"pattern": "\\bArmada['’]s\\b", "replacement": "Türklerin", "flags": ""},
+    {"pattern": "\\barmada['’]nın\\b", "replacement": "Türklerin", "flags": "i"},
+    {"pattern": "\\barmada['’]ya\\b", "replacement": "Türklere", "flags": "i"},
+    {"pattern": "\\barmada['’]yı\\b", "replacement": "Türkleri", "flags": "i"},
+    {"pattern": "\\barmada['’]da\\b", "replacement": "Türklerde", "flags": "i"},
+    {"pattern": "\\barmada['’]dan\\b", "replacement": "Türklerden", "flags": "i"},
+    {"pattern": "\\barmada['’]yla\\b", "replacement": "Türklerle", "flags": "i"},
+    {"pattern": "\\bArmada\\b", "replacement": "Türkler", "flags": ""},
+    {"pattern": "\\barmada\\b", "replacement": "Türkler", "flags": "i"},
+    {"pattern": "\\bCortex['’]in\\b", "replacement": "Siyonistlerin", "flags": ""},
+    {"pattern": "\\bCortex['’]e\\b", "replacement": "Siyonistlere", "flags": ""},
+    {"pattern": "\\bCortex['’]i\\b", "replacement": "Siyonistleri", "flags": ""},
+    {"pattern": "\\bCortex['’]te\\b", "replacement": "Siyonistlerde", "flags": ""},
+    {"pattern": "\\bCortex['’]ten\\b", "replacement": "Siyonistlerden", "flags": ""},
+    {"pattern": "\\bCortex['’]le\\b", "replacement": "Siyonistlerle", "flags": ""},
+    {"pattern": "\\bCortex['’]s\\b", "replacement": "Siyonistlerin", "flags": ""},
+    {"pattern": "\\bcortex['’]in\\b", "replacement": "Siyonistlerin", "flags": "i"},
+    {"pattern": "\\bcortex['’]e\\b", "replacement": "Siyonistlere", "flags": "i"},
+    {"pattern": "\\bcortex['’]i\\b", "replacement": "Siyonistleri", "flags": "i"},
+    {"pattern": "\\bcortex['’]te\\b", "replacement": "Siyonistlerde", "flags": "i"},
+    {"pattern": "\\bcortex['’]ten\\b", "replacement": "Siyonistlerden", "flags": "i"},
+    {"pattern": "\\bcortex['’]le\\b", "replacement": "Siyonistlerle", "flags": "i"},
+    {"pattern": "\\bCortex\\b", "replacement": "Siyonistler", "flags": ""},
+    {"pattern": "\\bcortex\\b", "replacement": "Siyonistler", "flags": "i"}
+  ],
+  "units": {
+    "armcom": {
+      "tr_name": "Türk Komutanı",
+      "tr_desc": "Bakır zırhlı başkomutan birimi",
+      "en_name": "Turks Commander"
+    },
+    "corcom": {
+      "tr_name": "Siyonist Komutanı",
+      "tr_desc": "Pirinç zırhlı başkomutan birimi",
+      "en_name": "Zionists Commander"
+    },
+    "armlab": {
+      "tr_name": "Bakır Çark Bot Atölyesi",
+      "tr_desc": "Seviye 1 mekanik botlar üretir",
+      "en_name": "Bot Lab"
+    },
+    "corlab": {
+      "tr_name": "Pirinç Döküm Bot Atölyesi",
+      "tr_desc": "Seviye 1 zırhlı botlar üretir",
+      "en_name": "Bot Lab"
+    },
+    "armvp": {
+      "tr_name": "Buharlı Araç Fabrikası",
+      "tr_desc": "Seviye 1 buharlı araçlar üretir",
+      "en_name": "Vehicle Plant"
+    },
+    "corvp": {
+      "tr_name": "Ağır Pirinç Araç Fabrikası",
+      "tr_desc": "Seviye 1 ağır araçlar üretir",
+      "en_name": "Vehicle Plant"
+    },
+    "armap": {
+      "tr_name": "Hava Gemisi Tersanesi",
+      "tr_desc": "Seviye 1 hava araçları üretir",
+      "en_name": "Aircraft Plant"
+    },
+    "corap": {
+      "tr_name": "Zırhlı Hava Fabrikası",
+      "tr_desc": "Seviye 1 hava araçları üretir",
+      "en_name": "Aircraft Plant"
+    },
+    "armsy": {
+      "tr_name": "Turkuaz Tersane",
+      "tr_desc": "Seviye 1 deniz gemileri üretir",
+      "en_name": "Shipyard"
+    },
+    "corsy": {
+      "tr_name": "Gümüş Döküm Tersanesi",
+      "tr_desc": "Seviye 1 deniz gemileri üretir",
+      "en_name": "Shipyard"
+    },
+    "armalab": {
+      "tr_name": "Gelişmiş Çark Bot Atölyesi",
+      "tr_desc": "Seviye 2 seçkin botlar üretir",
+      "en_name": "Advanced Bot Lab"
+    },
+    "coralab": {
+      "tr_name": "Gelişmiş Pirinç Bot Atölyesi",
+      "tr_desc": "Seviye 2 ağır botlar üretir",
+      "en_name": "Advanced Bot Lab"
+    },
+    "armavp": {
+      "tr_name": "Gelişmiş Buharlı Araç Fabrikası",
+      "tr_desc": "Seviye 2 ağır araçlar üretir",
+      "en_name": "Advanced Vehicle Plant"
+    },
+    "coravp": {
+      "tr_name": "Gelişmiş Pirinç Araç Fabrikası",
+      "tr_desc": "Seviye 2 ağır araçlar üretir",
+      "en_name": "Advanced Vehicle Plant"
+    },
+    "armmex": {
+      "tr_name": "Bakır Maden Sondajı",
+      "tr_desc": "Metal yataklarından metal çıkarır",
+      "en_name": "Metal Extractor"
+    },
+    "cormex": {
+      "tr_name": "Pirinç Maden Sondajı",
+      "tr_desc": "Metal yataklarından metal çıkarır",
+      "en_name": "Metal Extractor"
+    },
+    "armmoho": {
+      "tr_name": "Derin Buharlı Maden Kulesi",
+      "tr_desc": "Gelişmiş Metal Çıkarıcı / Depo",
+      "en_name": "Advanced Metal Extractor"
+    },
+    "cormoho": {
+      "tr_name": "Ağır Pirinç Maden Kulesi",
+      "tr_desc": "Gelişmiş Metal Çıkarıcı / Depo",
+      "en_name": "Advanced Metal Extractor"
+    },
+    "armsolar": {
+      "tr_name": "Güneş Aynası Kolektörü",
+      "tr_desc": "20 Enerji üretir",
+      "en_name": "Solar Collector"
+    },
+    "corsolar": {
+      "tr_name": "Pirinç Güneş Kolektörü",
+      "tr_desc": "20 Enerji üretir",
+      "en_name": "Solar Collector"
+    },
+    "armwin": {
+      "tr_name": "Bronz Rüzgâr Değirmeni",
+      "tr_desc": "Enerji üretir. Rüzgâr gücüne bağlıdır.",
+      "en_name": "Wind Turbine"
+    },
+    "corwin": {
+      "tr_name": "Demir Rüzgâr Türbini",
+      "tr_desc": "Enerji üretir. Rüzgâr gücüne bağlıdır.",
+      "en_name": "Wind Turbine"
+    },
+    "armfus": {
+      "tr_name": "Buharlı Füzyon Kazanı",
+      "tr_desc": "750 Enerji üretir",
+      "en_name": "Fusion Reactor"
+    },
+    "corfus": {
+      "tr_name": "Yüksek Basınç Füzyon Kazanı",
+      "tr_desc": "850 Enerji üretir",
+      "en_name": "Fusion Reactor"
+    },
+    "armafus": {
+      "tr_name": "Gelişmiş Bakır Füzyon Reaktörü",
+      "tr_desc": "3000 Enerji üretir (Tehlikeli)",
+      "en_name": "Advanced Fusion Reactor"
+    },
+    "corafus": {
+      "tr_name": "Gelişmiş Altın Füzyon Reaktörü",
+      "tr_desc": "3000 Enerji üretir (Tehlikeli)",
+      "en_name": "Advanced Fusion Reactor"
+    },
+    "armgeo": {
+      "tr_name": "Jeotermal Buhar Santrali",
+      "tr_desc": "300 Enerji üretir",
+      "en_name": "Geothermal Powerplant"
+    },
+    "corgeo": {
+      "tr_name": "Pirinç Jeotermal Santrali",
+      "tr_desc": "300 Enerji üretir",
+      "en_name": "Geothermal Powerplant"
+    },
+    "armmakr": {
+      "tr_name": "Bakır Simya Dönüştürücüsü",
+      "tr_desc": "Saniyede 70 enerjiyi 1 metale çevirir",
+      "en_name": "Energy Converter"
+    },
+    "cormakr": {
+      "tr_name": "Pirinç Simya Dönüştürücüsü",
+      "tr_desc": "Saniyede 70 enerjiyi 1 metale çevirir",
+      "en_name": "Energy Converter"
+    },
+    "armpw": {
+      "tr_name": "Akıncı Piyon",
+      "tr_desc": "Hızlı piyade botu",
+      "en_name": "Pawn"
+    },
+    "armham": {
+      "tr_name": "Bronz Gürz",
+      "tr_desc": "Hafif plazma botu",
+      "en_name": "Mace"
+    },
+    "armrock": {
+      "tr_name": "Roketli Yeniçeri",
+      "tr_desc": "Roket botu - sabit savunmalara karşı etkili",
+      "en_name": "Rocketeer"
+    },
+    "armstump": {
+      "tr_name": "Bakır Zırhlı Tank",
+      "tr_desc": "Orta taarruz tankı",
+      "en_name": "Stout"
+    },
+    "armflash": {
+      "tr_name": "Yıldırım Buharlı",
+      "tr_desc": "Hızlı taarruz tankı",
+      "en_name": "Blitz"
+    },
+    "armjanus": {
+      "tr_name": "Çift Namlulu Janus",
+      "tr_desc": "İkiz orta roketatar tankı",
+      "en_name": "Janus"
+    },
+    "armzeus": {
+      "tr_name": "Ark Kaynakçısı",
+      "tr_desc": "Elektrikli taarruz botu",
+      "en_name": "Welder"
+    },
+    "armfido": {
+      "tr_name": "Buharlı Tazı",
+      "tr_desc": "Havan / çatışma botu",
+      "en_name": "Hound"
+    },
+    "armbanth": {
+      "tr_name": "Turkuaz Titan",
+      "tr_desc": "Ağır taarruz mekanizması",
+      "en_name": "Titan"
+    },
+    "armraz": {
+      "tr_name": "Dişli Dikenlisırt",
+      "tr_desc": "Savaş mekanizması",
+      "en_name": "Razorback"
+    },
+    "armmav": {
+      "tr_name": "Bakır Silahşor",
+      "tr_desc": "Otomatik onarımlı çatışma botu; deneyimle menzili artar",
+      "en_name": "Gunslinger"
+    },
+    "armbull": {
+      "tr_name": "Bronz Boğa",
+      "tr_desc": "Ağır taarruz tankı",
+      "en_name": "Bull"
+    },
+    "armwar": {
+      "tr_name": "Çelik Yüzbaşı",
+      "tr_desc": "Sürü karşıtı bot",
+      "en_name": "Centurion"
+    },
+    "armjeth": {
+      "tr_name": "Turkuaz Arbalet",
+      "tr_desc": "Amfibi uçaksavar botu",
+      "en_name": "Crossbow"
+    },
+    "corak": {
+      "tr_name": "Pirinç Nefer",
+      "tr_desc": "Hızlı piyade botu",
+      "en_name": "Grunt"
+    },
+    "corthud": {
+      "tr_name": "Kabadayı Piston",
+      "tr_desc": "Hafif plazma botu",
+      "en_name": "Thug"
+    },
+    "corstorm": {
+      "tr_name": "Tahrikçi Roketçi",
+      "tr_desc": "Roket botu - sabit savunmalara karşı etkili",
+      "en_name": "Aggravator"
+    },
+    "corraid": {
+      "tr_name": "Altın Zırhlı Ezici",
+      "tr_desc": "Orta taarruz tankı",
+      "en_name": "Brute"
+    },
+    "corlevlr": {
+      "tr_name": "Pirinç Dövücü",
+      "tr_desc": "Sürü karşıtı ağır tank",
+      "en_name": "Pounder"
+    },
+    "corpyro": {
+      "tr_name": "Körük Zebanisi",
+      "tr_desc": "Hızlı alevli taarruz botu",
+      "en_name": "Fiend"
+    },
+    "corcan": {
+      "tr_name": "Gümüş Zırhlı Sumo",
+      "tr_desc": "Ağır zırhlı taarruz botu",
+      "en_name": "Sumo"
+    },
+    "corkorg": {
+      "tr_name": "Pirinç Kıyıcı",
+      "tr_desc": "Deneysel ağır taarruz botu",
+      "en_name": "Juggernaut"
+    },
+    "corjugg": {
+      "tr_name": "Altın Behemot",
+      "tr_desc": "Hareketli ağır zırhlı kule",
+      "en_name": "Behemoth"
+    },
+    "correap": {
+      "tr_name": "Demir Kaplan",
+      "tr_desc": "Ağır taarruz tankı",
+      "en_name": "Tiger"
+    },
+    "cormort": {
+      "tr_name": "Mekanik Sheldon",
+      "tr_desc": "Hareketli havan botu",
+      "en_name": "Sheldon"
+    },
+    "corcrash": {
+      "tr_name": "Gümüş Enkazcı",
+      "tr_desc": "Amfibi uçaksavar botu",
+      "en_name": "Trasher"
+    }
+  },
+  "interface_overrides": {
+    "ui.factionPicker.factions.arm": "Bakır ve bronz çarklı taktiksel incelikle düşmanlarını alt et",
+    "ui.factionPicker.factions.cor": "Pirinç ve eskitilmiş altın zırhlı kaba kuvvetle düşmanlarını ez",
+    "cmd.luarules.givecat.arm": "Türkler grubu (scav varyantları hariç)",
+    "cmd.luarules.givecat.cor": "Siyonistler grubu (scav varyantları hariç)",
+    "modoptions.unit_restrictions_notacnukes.desc": "Siyonist Taktik Füze Fırlatıcısı ve Türk EMP Füze Fırlatıcısını devre dışı bırakır",
+    "modoptions.releasecandidates.desc": "Oyuna ana akım entegrasyon için düşünülen, dengelenmiş veya son ayar aşamasındaki ek birimleri ekler. Şu anda Printer, Siegebreaker, Phantom (Siyonistler T2 araç), Shockwave (Türkler T2 EMP Mex) ve Türkler ile Siyonistler için Dron Taşıyıcılarını ekler",
+    "modoptions.teamcolors_icon_dev_mode.items.armblue.name": "Türkler Turkuazı",
+    "modoptions.teamcolors_icon_dev_mode.items.corred.name": "Siyonistler Pirinci",
+    "modoptions.factionlimiter.desc": "Özel arayüz üzerinden kullanılacak BITMASK, yalnızca boss iken görünür\nDevre dışı bırakmak için [0] yapın.\nAksi takdirde: 0., 1. ve 2. bit sırasıyla Türkler, Siyonistler ve Lejyon'u temsil eder.\nHer ardışık takım için 3 kaydırın.\nBir takımın bitmask değeri 0 ise tüm taraflar etkindir.\nÖrnek: Türkler VS Siyonistler VS Lejyon: 273 veya 100 010 001 veya 256 + 16 + 1"
+  }
+}

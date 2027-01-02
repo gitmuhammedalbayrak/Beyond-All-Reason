@@ -1,0 +1,67 @@
+[Game]
+{
+	GameType=BAR-TR-Steampunk 0.1.0-mvp;
+	MapName=__MAP_NAME__;
+	HostIP=__HOST_IP__;
+	HostPort=__HOST_PORT__;
+	IsHost=__IS_HOST__;
+	MyPlayerName=__PLAYER_NAME__;
+	StartPosType=2;
+	GameStartDelay=5;
+	NoHelperAIs=0;
+	NumPlayers=1;
+	NumUsers=2;
+
+	[modoptions]
+	{
+		bar_tr_checksum=__CHECKSUM_SHORT__;
+		bar_tr_checksum_full=__CHECKSUM_DIGEST__;
+		language=tr;
+	}
+
+	[allyTeam0]
+	{
+		NumAllies=0;
+		StartRectLeft=0;
+		StartRectTop=0;
+		StartRectRight=0.2;
+		StartRectBottom=1;
+	}
+
+	[allyTeam1]
+	{
+		NumAllies=0;
+		StartRectLeft=0.8;
+		StartRectTop=0;
+		StartRectRight=1;
+		StartRectBottom=1;
+	}
+
+	[player0]
+	{
+		Name=__PLAYER_NAME__;
+		Team=0;
+		Spectator=0;
+		IsFromDemo=0;
+		Rank=0;
+	}
+
+	[team0]
+	{
+		TeamLeader=0;
+		AllyTeam=0;
+		Side=__PLAYER_SIDE__;
+		Handicap=0;
+		RgbColor=0.72156863 0.45098039 0.2;
+	}
+
+	[team1]
+	{
+		TeamLeader=0;
+		AllyTeam=1;
+		Side=__OPPONENT_SIDE__;
+		Handicap=0;
+		RgbColor=0.77254902 0.62745098 0.34901961;
+	}
+
+__AI_BLOCK__}

@@ -8,3 +8,6 @@
 .project
 *.code-workspace
 .lux
+/dist/
+__pycache__/
+*.pyc

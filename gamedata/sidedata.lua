@@ -13,10 +13,18 @@ local sideOptions = {
 	{
 		name = "Armada",
 		startunit = SIDES.ARMADA .. "com",
+		displayName = "Türkler",
+		displayNameEn = "Turks",
+		i18nKey = "units.factions.arm",
+		palette = "copper_turquoise",
 	},
 	{
 		name = "Cortex",
 		startunit = SIDES.CORTEX .. "com",
+		displayName = "Siyonistler",
+		displayNameEn = "Zionists",
+		i18nKey = "units.factions.cor",
+		palette = "brass_silver",
 	},
 	{
 		name = "Random",

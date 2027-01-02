@@ -24,7 +24,7 @@ Spring.LoadCtrlPanelConfig("frameAlpha 0\nselectThrough 1")
 VFS.Include("init.lua", nil, VFS.ZIP)
 
 VFS.Include(LUAUI_DIRNAME .. "rml_setup.lua", nil, VFS.ZIP)
-BAR.I18N.setLanguage(Spring.GetConfigString("language", "en"))
+BAR.I18N.setLanguage(Spring.GetConfigString("language", "tr"))
 
 VFS.Include(LUAUI_DIRNAME .. "utils.lua", nil, VFS.ZIP)
 VFS.Include(LUAUI_DIRNAME .. "setupdefs.lua", nil, VFS.ZIP)
