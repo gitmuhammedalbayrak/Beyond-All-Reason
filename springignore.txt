@@ -24,3 +24,5 @@
 /scripts/tint_textures.py
 /scripts/host_match.sh
 /scripts/host_match.ps1
+/scripts/play_solo.sh
+/scripts/play_solo.ps1

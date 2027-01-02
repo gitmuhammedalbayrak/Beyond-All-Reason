@@ -41,10 +41,12 @@ jobs:
         run: |
           bash -n \
             scripts/host_match.sh \
+            scripts/play_solo.sh \
             packaging/build_package.sh \
             packaging/fedora/install-fedora.sh
           shellcheck -S warning \
             scripts/host_match.sh \
+            scripts/play_solo.sh \
             packaging/build_package.sh \
             packaging/fedora/install-fedora.sh
 

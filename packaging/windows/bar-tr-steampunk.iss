@@ -39,6 +39,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "..\..\dist\{#MyAppPkgSlug}-{#MyAppVersion}.sdz"; DestDir: "{app}\games"; Flags: ignoreversion
 Source: "..\..\dist\multiplayer\host_match.ps1"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "..\..\dist\play_solo.ps1"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "..\..\dist\multiplayer\*"; DestDir: "{app}\multiplayer"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist
 Source: "install-windows.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\dist\springsettings.cfg"; DestDir: "{app}"; Flags: ignoreversion onlyifdoesntexist skipifsourcedoesntexist
@@ -47,10 +48,11 @@ Source: "..\..\CHANGELOG.md"; DestDir: "{app}"; Flags: ignoreversion skipifsourc
 Source: "..\..\LICENSE.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\{#MyAppName}"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\{#MyAppExeName}"""; WorkingDir: "{app}"
+Name: "{group}\{#MyAppName} (Tek Oyunculu)"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\play_solo.ps1"""; WorkingDir: "{app}"
+Name: "{group}\{#MyAppName} (LAN / IP Multiplayer)"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\{#MyAppExeName}"""; WorkingDir: "{app}"
 Name: "{group}\Veri Dizinini Aç"; Filename: "{app}"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\{#MyAppExeName}"""; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autodesktop}\{#MyAppName}"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\play_solo.ps1"""; WorkingDir: "{app}"; Tasks: desktopicon
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\games"

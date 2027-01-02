@@ -27,7 +27,9 @@ $SettingsFile = Join-Path $InstallDir "springsettings.cfg"
 $DesktopLnk = Join-Path ([Environment]::GetFolderPath("Desktop")) "$AppName.lnk"
 $StartMenuDir = Join-Path ([Environment]::GetFolderPath("Programs")) $AppName
 $StartMenuLnk = Join-Path $StartMenuDir "$AppName.lnk"
+$StartMenuMpLnk = Join-Path $StartMenuDir "$AppName (Multiplayer).lnk"
 $LauncherDest = Join-Path $InstallDir "host_match.ps1"
+$SoloDest = Join-Path $InstallDir "play_solo.ps1"
 
 function Update-SpringSettings {
     param([string]$Path)
@@ -217,19 +219,35 @@ else {
 Update-SpringSettings -Path $SettingsFile
 Write-Host "[OK] Türkçe dil ayarı uygulandı (language = tr): $SettingsFile" -ForegroundColor Green
 
+$soloSrc = @(
+    (Join-Path $scriptDir "play_solo.ps1"),
+    (Join-Path $scriptDir "..\..\scripts\play_solo.ps1")
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
+
 if ($launcherSrc) {
     Copy-Item -Path $launcherSrc -Destination $LauncherDest -Force
+}
+
+if ($soloSrc) {
+    Copy-Item -Path $soloSrc -Destination $SoloDest -Force
+    $shortcutTarget = "powershell.exe"
+    $shortcutArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$SoloDest`""
+}
+elseif ($launcherSrc) {
     $shortcutTarget = "powershell.exe"
     $shortcutArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$LauncherDest`""
 }
 else {
     $shortcutTarget = "explorer.exe"
     $shortcutArgs = "`"$InstallDir`""
-    Write-Host "NOT: host_match.ps1 bulunamadı; kısayol kurulum dizinini açacak." -ForegroundColor Yellow
+    Write-Host "NOT: başlatıcı betik bulunamadı; kısayol kurulum dizinini açacak." -ForegroundColor Yellow
 }
 
-New-Shortcut -ShortcutPath $DesktopLnk -TargetPath $shortcutTarget -Arguments $shortcutArgs -WorkingDirectory $InstallDir -Description "$AppName — Türkçe Steampunk Topluluk Çatalı"
-New-Shortcut -ShortcutPath $StartMenuLnk -TargetPath $shortcutTarget -Arguments $shortcutArgs -WorkingDirectory $InstallDir -Description "$AppName — Türkçe Steampunk Topluluk Çatalı"
+New-Shortcut -ShortcutPath $DesktopLnk -TargetPath $shortcutTarget -Arguments $shortcutArgs -WorkingDirectory $InstallDir -Description "$AppName — Tek Oyunculu (Türkçe Steampunk)"
+New-Shortcut -ShortcutPath $StartMenuLnk -TargetPath $shortcutTarget -Arguments $shortcutArgs -WorkingDirectory $InstallDir -Description "$AppName — Tek Oyunculu (Türkçe Steampunk)"
+if ($launcherSrc) {
+    New-Shortcut -ShortcutPath $StartMenuMpLnk -TargetPath "powershell.exe" -Arguments "-NoProfile -ExecutionPolicy Bypass -File `"$LauncherDest`"" -WorkingDirectory $InstallDir -Description "$AppName — LAN/IP Multiplayer"
+}
 
 Write-Host "[OK] Masaüstü ve Başlat Menüsü kısayolları oluşturuldu." -ForegroundColor Green
 Write-Host "NOT: Bu paket Recoil Engine ikili dosyalarını içermez; uyumlu motoru ayrıca kurunuz." -ForegroundColor Yellow

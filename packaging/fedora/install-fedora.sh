@@ -208,6 +208,21 @@ with open(cfg_path, "w", encoding="utf-8") as fh:
 PYEOF
 }
 
+find_solo_source() {
+	local candidates=(
+		"${SCRIPT_DIR}/play_solo.sh"
+		"${SCRIPT_DIR}/../play_solo.sh"
+		"${SCRIPT_DIR}/../../scripts/play_solo.sh"
+	)
+	for cand in "${candidates[@]}"; do
+		if [[ -f "${cand}" ]]; then
+			printf '%s\n' "${cand}"
+			return 0
+		fi
+	done
+	return 1
+}
+
 find_launcher_source() {
 	local candidates=(
 		"${SCRIPT_DIR}/multiplayer/host_match.sh"
@@ -271,11 +286,18 @@ GAMES_DIR="${DATA_DIR}/games"
 BIN_DIR="${DATA_DIR}/bin"
 SETTINGS_FILE="${DATA_DIR}/springsettings.cfg"
 LAUNCHER_DEST="${BIN_DIR}/${PKG_SLUG}-host"
+SOLO_DEST="${BIN_DIR}/${PKG_SLUG}-solo"
 LAUNCHER_SRC=""
 if LAUNCHER_SRC="$(find_launcher_source)"; then
 	:
 else
 	LAUNCHER_SRC=""
+fi
+SOLO_SRC=""
+if SOLO_SRC="$(find_solo_source)"; then
+	:
+else
+	SOLO_SRC=""
 fi
 
 echo "=== ${APP_NAME} Fedora Kurucusu ==="
@@ -346,17 +368,24 @@ elif [[ -n "${SDD_DIR}" ]]; then
 fi
 
 update_springsettings "${SETTINGS_FILE}"
-echo "[OK] Türkçe dil ayarı uygulandı (language = tr): ${SETTINGS_FILE}"
+echo "[OK] Türkçe dil ayarı uygulandı (language = tr, language_english_unit_names = 0): ${SETTINGS_FILE}"
 
 if [[ -n "${LAUNCHER_SRC}" ]]; then
 	cp -f "${LAUNCHER_SRC}" "${LAUNCHER_DEST}"
 	chmod +x "${LAUNCHER_DEST}"
+fi
+
+if [[ -n "${SOLO_SRC}" ]]; then
+	cp -f "${SOLO_SRC}" "${SOLO_DEST}"
+	chmod +x "${SOLO_DEST}"
+	EXEC_CMD="bash \"${SOLO_DEST}\""
+elif [[ -n "${LAUNCHER_SRC}" ]]; then
 	EXEC_CMD="bash \"${LAUNCHER_DEST}\""
 else
 	cat > "${LAUNCHER_DEST}" <<EOF
 #!/usr/bin/env bash
 echo "${APP_NAME} veri dizini: ${DATA_DIR}"
-echo "Multiplayer başlatıcı betiği (host_match.sh) bulunamadı."
+echo "Başlatıcı betik bulunamadı."
 EOF
 	chmod +x "${LAUNCHER_DEST}"
 	EXEC_CMD="bash \"${LAUNCHER_DEST}\""
