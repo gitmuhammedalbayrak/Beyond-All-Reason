@@ -446,7 +446,8 @@ EOF
 	EXEC_CMD="bash \"${LAUNCHER_DEST}\""
 fi
 
-cat > "${DESKTOP_FILE}" <<EOF
+TMP_DESKTOP="$(mktemp "$(dirname "${DESKTOP_FILE}")/.${PKG_SLUG}.XXXXXX.desktop")"
+cat > "${TMP_DESKTOP}" <<EOF
 [Desktop Entry]
 Type=Application
 Name=${APP_NAME}
@@ -457,9 +458,14 @@ ${ICON_LINE}
 Terminal=true
 Categories=Game;StrategyGame;
 EOF
+chmod 0644 "${TMP_DESKTOP}"
+mv -f "${TMP_DESKTOP}" "${DESKTOP_FILE}"
 
 if command -v update-desktop-database >/dev/null 2>&1; then
 	update-desktop-database "$(dirname "${DESKTOP_FILE}")" >/dev/null 2>&1 || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+	gtk-update-icon-cache -q -t "${HOME}/.local/share/icons/hicolor" >/dev/null 2>&1 || true
 fi
 
 echo "[OK] Masaüstü kısayolu oluşturuldu: ${DESKTOP_FILE}"

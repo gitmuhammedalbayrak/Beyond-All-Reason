@@ -4,6 +4,17 @@
 
 set -euo pipefail
 
+on_error() {
+	local code=$?
+	if [[ -t 0 && "${DRY_RUN:-0}" -eq 0 ]]; then
+		echo "" >&2
+		echo "[HATA] İşlem çıkış kodu ${code} ile sonlandı." >&2
+		read -r -p "Kapatmak için Enter'a basın..." _ || true
+	fi
+	exit "${code}"
+}
+trap on_error ERR
+
 APP_NAME="BAR-TR-Steampunk"
 PKG_SLUG="bar-tr-steampunk"
 GAME_TYPE="BAR-TR-Steampunk 0.1.0-mvp"
@@ -187,15 +198,41 @@ list_map_options() {
 	fi
 	python3 - "${maps_dir}" <<'PYEOF'
 from pathlib import Path
+import re
+import shutil
+import subprocess
 import sys
 
 maps_dir = Path(sys.argv[1])
+has_7z = shutil.which("7z") is not None
 files = sorted(
     p for p in maps_dir.iterdir()
     if p.is_file() and p.suffix.lower() in (".sd7", ".sdz")
 )
-for p in files[:15]:
-    print(p.stem.replace("_", " "))
+for p in files[:20]:
+    label = ""
+    if has_7z:
+        try:
+            proc = subprocess.run(
+                ["7z", "e", "-so", str(p), "mapinfo.lua"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                check=False,
+                timeout=2,
+            )
+            txt = proc.stdout.decode("utf-8", errors="ignore")
+            m_name = re.search(r'\bname\s*=\s*"([^"]+)"', txt)
+            m_ver = re.search(r'\bversion\s*=\s*"([^"]+)"', txt)
+            if m_name:
+                name = m_name.group(1).strip()
+                ver = m_ver.group(1).strip() if m_ver else ""
+                if ver and not name.endswith(ver):
+                    label = f"{name} {ver}"
+                else:
+                    label = name
+        except Exception:
+            label = ""
+    print(label or p.stem.replace("_", " "))
 PYEOF
 }
 

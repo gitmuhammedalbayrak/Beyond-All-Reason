@@ -274,6 +274,24 @@ find_engine() {
       return 0
     fi
   done
+
+  local matches=()
+  shopt -s nullglob
+  for bin in "${candidates[@]}"; do
+    matches=(
+      "${HOME}/.var/app/info.beyondallreason.bar/data/engine/"*"/${bin}"
+      "${HOME}/.local/state/Beyond All Reason/engine/"*"/${bin}"
+    )
+    if [[ ${#matches[@]} -gt 0 ]]; then
+      local found="${matches[${#matches[@]}-1]}"
+      if [[ -x "$found" ]]; then
+        shopt -u nullglob
+        printf '%s\n' "$found"
+        return 0
+      fi
+    fi
+  done
+  shopt -u nullglob
   return 1
 }
 
