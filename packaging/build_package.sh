@@ -110,6 +110,7 @@ SIDECAR_ARTIFACTS=(
 	"packaging/windows/bar-tr-steampunk.iss:bar-tr-steampunk.iss"
 	"scripts/play_solo.sh:play_solo.sh"
 	"scripts/play_solo.ps1:play_solo.ps1"
+	"docs/assets/emblem.svg:emblem.svg"
 	"THIRD_PARTY_NOTICES.md:THIRD_PARTY_NOTICES.md"
 	"CHANGELOG.md:CHANGELOG.md"
 	"scripts/host_match.sh:multiplayer/host_match.sh"

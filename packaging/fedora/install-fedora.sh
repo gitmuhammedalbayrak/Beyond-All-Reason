@@ -223,6 +223,36 @@ find_solo_source() {
 	return 1
 }
 
+find_multiplayer_dir() {
+	local candidates=(
+		"${SCRIPT_DIR}/multiplayer"
+		"${SCRIPT_DIR}/../multiplayer"
+		"${SCRIPT_DIR}/../../multiplayer"
+	)
+	for cand in "${candidates[@]}"; do
+		if [[ -d "${cand}" ]]; then
+			printf '%s\n' "${cand}"
+			return 0
+		fi
+	done
+	return 1
+}
+
+find_icon_source() {
+	local candidates=(
+		"${SCRIPT_DIR}/emblem.svg"
+		"${SCRIPT_DIR}/../emblem.svg"
+		"${SCRIPT_DIR}/../../docs/assets/emblem.svg"
+	)
+	for cand in "${candidates[@]}"; do
+		if [[ -f "${cand}" ]]; then
+			printf '%s\n' "${cand}"
+			return 0
+		fi
+	done
+	return 1
+}
+
 find_launcher_source() {
 	local candidates=(
 		"${SCRIPT_DIR}/multiplayer/host_match.sh"
@@ -239,25 +269,33 @@ find_launcher_source() {
 	return 1
 }
 
+ICON_DEST="${HOME}/.local/share/icons/hicolor/scalable/apps/${PKG_SLUG}.svg"
+
 if [[ "${UNINSTALL}" -eq 1 ]]; then
 	echo "=== ${APP_NAME} Kaldırma ==="
 	echo "Veri dizini     : ${DATA_DIR}"
 	echo "Masaüstü dosyası: ${DESKTOP_FILE}"
 	if [[ "${DRY_RUN}" -eq 1 ]]; then
 		echo "[dry-run] Kaldırılacak: ${DESKTOP_FILE}"
+		echo "[dry-run] Kaldırılacak: ${ICON_DEST}"
 		echo "[dry-run] Kaldırılacak: ${DATA_DIR}/games/${PKG_SLUG}*.sdz"
 		echo "[dry-run] Kaldırılacak: ${DATA_DIR}/games/${PKG_SLUG}.sdd"
 		echo "[dry-run] Kaldırılacak: ${DATA_DIR}/bin/${PKG_SLUG}-host"
+		echo "[dry-run] Kaldırılacak: ${DATA_DIR}/bin/${PKG_SLUG}-solo"
+		echo "[dry-run] Kaldırılacak: ${DATA_DIR}/multiplayer"
 		if [[ "${PURGE}" -eq 1 ]]; then
 			echo "[dry-run] --purge nedeniyle tüm dizin silinecek: ${DATA_DIR}"
 		fi
 		exit 0
 	fi
 
-	rm -f "${DESKTOP_FILE}"
+	rm -f "${DESKTOP_FILE}" "${ICON_DEST}"
 	rm -f "${DATA_DIR}/games/${PKG_SLUG}"*.sdz
-	rm -rf "${DATA_DIR}/games/${PKG_SLUG}.sdd"
-	rm -f "${DATA_DIR}/bin/${PKG_SLUG}-host"
+	rm -rf "${DATA_DIR}/games/${PKG_SLUG}.sdd" "${DATA_DIR}/multiplayer"
+	rm -f "${DATA_DIR}/bin/${PKG_SLUG}-host" "${DATA_DIR}/bin/${PKG_SLUG}-solo"
+	if command -v update-desktop-database >/dev/null 2>&1; then
+		update-desktop-database "$(dirname "${DESKTOP_FILE}")" >/dev/null 2>&1 || true
+	fi
 	if [[ "${PURGE}" -eq 1 ]]; then
 		rm -rf "${DATA_DIR}"
 		echo "[OK] Veri dizini tamamen silindi: ${DATA_DIR}"
@@ -375,6 +413,23 @@ if [[ -n "${LAUNCHER_SRC}" ]]; then
 	chmod +x "${LAUNCHER_DEST}"
 fi
 
+MP_SRC=""
+if MP_SRC="$(find_multiplayer_dir)"; then
+	rm -rf "${DATA_DIR}/multiplayer"
+	mkdir -p "${DATA_DIR}/multiplayer"
+	cp -a "${MP_SRC}/." "${DATA_DIR}/multiplayer/"
+	echo "[OK] Multiplayer dosyaları kopyalandı: ${DATA_DIR}/multiplayer"
+fi
+
+ICON_LINE=""
+ICON_SRC=""
+if ICON_SRC="$(find_icon_source)"; then
+	mkdir -p "$(dirname "${ICON_DEST}")"
+	cp -f "${ICON_SRC}" "${ICON_DEST}"
+	ICON_LINE="Icon=${PKG_SLUG}"
+	echo "[OK] Uygulama simgesi kuruldu: ${ICON_DEST}"
+fi
+
 if [[ -n "${SOLO_SRC}" ]]; then
 	cp -f "${SOLO_SRC}" "${SOLO_DEST}"
 	chmod +x "${SOLO_DEST}"
@@ -398,9 +453,14 @@ Name=${APP_NAME}
 GenericName=Gerçek Zamanlı Strateji (Türkçe Steampunk)
 Comment=Beyond All Reason tabanlı Türkçe Steampunk topluluk çatalı
 Exec=${EXEC_CMD}
+${ICON_LINE}
 Terminal=true
 Categories=Game;StrategyGame;
 EOF
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+	update-desktop-database "$(dirname "${DESKTOP_FILE}")" >/dev/null 2>&1 || true
+fi
 
 echo "[OK] Masaüstü kısayolu oluşturuldu: ${DESKTOP_FILE}"
 echo ""

@@ -228,6 +228,16 @@ if ($launcherSrc) {
     Copy-Item -Path $launcherSrc -Destination $LauncherDest -Force
 }
 
+$mpSrc = @(
+    (Join-Path $scriptDir "multiplayer"),
+    (Join-Path $scriptDir "..\..\multiplayer")
+) | Where-Object { Test-Path $_ -PathType Container } | Select-Object -First 1
+if ($mpSrc) {
+    $mpDest = Join-Path $InstallDir "multiplayer"
+    if (Test-Path $mpDest) { Remove-Item -Path $mpDest -Recurse -Force }
+    Copy-Item -Path $mpSrc -Destination $mpDest -Recurse -Force
+}
+
 if ($soloSrc) {
     Copy-Item -Path $soloSrc -Destination $SoloDest -Force
     $shortcutTarget = "powershell.exe"
