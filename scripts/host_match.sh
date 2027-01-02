@@ -3,6 +3,16 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+# If launched interactively with no arguments (e.g., via a cached desktop shortcut),
+# open the Singleplayer menu so the user is never dropped into a headless server.
+if [[ $# -eq 0 && -t 0 ]]; then
+  for solo_cand in "${SCRIPT_DIR}/bar-tr-steampunk-solo" "${SCRIPT_DIR}/play_solo.sh"; do
+    if [[ -f "$solo_cand" ]]; then
+      exec bash "$solo_cand"
+    fi
+  done
+fi
 TEMPLATE_PATH="${REPO_ROOT}/multiplayer/startscript.template.txt"
 CHECKSUM_SCRIPT="${REPO_ROOT}/multiplayer/checksum.py"
 CHECKSUM_MANIFEST="${REPO_ROOT}/multiplayer/checksum.json"
@@ -332,5 +342,10 @@ EOF
   exit 1
 fi
 
-echo "[BAŞLATILIYOR] ${ENGINE_BIN} ${OUTPUT_PATH}"
-exec "$ENGINE_BIN" "$OUTPUT_PATH"
+ENGINE_ARGS=("$OUTPUT_PATH")
+if [[ -d "${REPO_ROOT}/games" ]]; then
+  ENGINE_ARGS=(--isolation --write-dir "$REPO_ROOT" "$OUTPUT_PATH")
+fi
+
+echo "[BAŞLATILIYOR] ${ENGINE_BIN} ${ENGINE_ARGS[*]}"
+exec "$ENGINE_BIN" "${ENGINE_ARGS[@]}"
