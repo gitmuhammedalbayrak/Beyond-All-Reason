@@ -271,15 +271,25 @@ def compute_for_args(args: argparse.Namespace, repo_root: Path, mode_override: s
     return compute_tree_checksum(repo_root, mode=mode)
 
 
+def resolve_game_root(base_root: Path) -> Path:
+    if (base_root / "modinfo.lua").is_file():
+        return base_root
+    installed_sdd = base_root / "games" / "bar-tr-steampunk.sdd"
+    if (installed_sdd / "modinfo.lua").is_file():
+        return installed_sdd.resolve()
+    return base_root
+
+
 def main(argv: Iterable[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
     repo_root = args.repo_root.expanduser().resolve()
+    game_root = resolve_game_root(repo_root)
 
     if args.generate is not None:
         manifest_path = resolve_manifest_path(repo_root, args.generate)
         try:
-            manifest = compute_for_args(args, repo_root)
+            manifest = compute_for_args(args, game_root)
         except Exception as exc:
             print(f"[HATA] Checksum hesaplanamadı: {exc}", file=sys.stderr)
             return 1
@@ -314,7 +324,7 @@ def main(argv: Iterable[str] | None = None) -> int:
                 mode_override = manifest_mode
 
     try:
-        current = compute_for_args(args, repo_root, mode_override=mode_override)
+        current = compute_for_args(args, game_root, mode_override=mode_override)
     except Exception as exc:
         print(f"[HATA] Checksum hesaplanamadı: {exc}", file=sys.stderr)
         return 1
