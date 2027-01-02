@@ -965,7 +965,7 @@
       "comLost": "Kaybedilen komutan",
       "map": "Harita",
       "metalSpots": "Tutulan metal noktaları",
-      "shortMetalSpots": "Mex",
+      "shortMetalSpots": "Maden",
       "allyScore": "Sıralama puanı",
       "shortAllyScore": "Puan",
       "incomeMex": "Metal çıkarımı",
@@ -2918,7 +2918,7 @@
         "squadSelection_preset": "Manga seçimi",
         "squadSelection_preset_descr": "Mangalar, oyunun sizin yerinize takip ettiği savaş birimi gruplarıdır. Tüm mangayı tek tıklamayla seçebilir/komuta edebilirsiniz.\n\nKapalı: hiç manga yok.\nMinimal: en az şaşırtıcı davranış. (Ctrl+sağ tık sürükleme bir manga oluşturur)\nOtomatik grup odaklı: Boşluk+(Sayı) ile otomatik grup seçimlerinizi sınırlamak için otomatik mangalara dayanır. Hala manuel mangalar kullanabilirsiniz. (Ctrl+sağ tık sürükleme bir manga oluşturur)\nManga odaklı: sürekli manga oluşturup birleştirmek ve birimlerinizi esas olarak manga seçimi özellikleriyle seçmek için. (Düz sağ tık bir manga oluşturur)\nÖzel: kendi tercihlerinizi ayarlayın (bazıları gelişmiş ayarlardır).\n\nÖzel dışındaki her ön ayar ihtiyaç duyduğu ayarları yapar ve onları gizler.",
         "squadSelection_preset_opt1": "Kapalı",
-        "squadSelection_preset_opt2": "Minimal",
+        "squadSelection_preset_opt2": "En Az",
         "squadSelection_preset_opt3": "Otomatik grup odaklı",
         "squadSelection_preset_opt4": "Manga odaklı",
         "squadSelection_preset_opt5": "Özel (gelişmiş)",
@@ -3239,9 +3239,9 @@
     "save": "Oyun durumunu belirli bir dosyaya kaydet, dosya zaten varsa üzerine yazmak için -y ekle",
     "say": "(Herkese açık) sohbette bir şey söyle",
     "screenshot": "Mevcut görünümün ekran görüntüsünü al",
-    "select": "<chat command description: Select>",
-    "selectcycle": "<chat command description: SelectUnits>",
-    "selectunits": "<chat command description: SelectUnits>",
+    "select": "<sohbet komutu açıklaması: Seç>",
+    "selectcycle": "<sohbet komutu açıklaması: Seçim Döngüsü>",
+    "selectunits": "<sohbet komutu açıklaması: Birim Seç>",
     "send": "Oyun sunucusuna ham ağ mesajı olarak bir dize gönder (yalnızca hata ayıklama için)",
     "set": {
       "_description": "Bir springsettings.cfg yapılandırmasını ayarla [anahtar] [değer]",
@@ -4544,15 +4544,15 @@
           "desc": "Ölüler hayata geri döner"
         },
         "wraith": {
-          "name": "Wraith",
+          "name": "Hayalet",
           "desc": "Temel mod ve ek olarak aşırı hasardan ve yok edilen cesetlerden Wraith'ler ortaya çıkar. Bir zombinin cesedi yok edildiğinde, izole herhangi bir Wraith'te yeniden doğabilir."
         },
         "hydra": {
-          "name": "Hydra",
+          "name": "Hidra",
           "desc": "Temel mod ve ek olarak her ceset 2 ila 6 zombi olarak dirilir."
         },
         "akumu": {
-          "name": "Akumu",
+          "name": "Kâbus",
           "desc": "Temel, Wraith ve Hydra'nın birleşimi."
         }
       }
@@ -4578,7 +4578,7 @@
       "desc": "Legion tarafı hakkında Discord tartışması."
     },
     "easytax": {
-      "name": "Easy Tax v2",
+      "name": "Kolay Vergi v2",
       "desc": "Eşli mod paylaşım vergisi modu. Diğer vergi ayarlarının üzerine yazar. Diğer paylaşım kısıtlama modlarıyla birleştirmeyin; ihtiyacınız olan her şey Easy Tax'e dahildir."
     },
     "easytax_link": {
@@ -4732,7 +4732,7 @@
       "desc": "Özel arayüz üzerinden kullanılacak BITMASK, yalnızca boss iken görünür\nDevre dışı bırakmak için [0] yapın.\nAksi takdirde: 0., 1. ve 2. bit sırasıyla Türkler, Siyonistler ve Lejyon'u temsil eder.\nHer ardışık takım için 3 kaydırın.\nBir takımın bitmask değeri 0 ise tüm taraflar etkindir.\nÖrnek: Türkler VS Siyonistler VS Lejyon: 273 veya 100 010 001 veya 256 + 16 + 1"
     },
     "mapmetadata": {
-      "name": "MapMetadata",
+      "name": "Harita Meta Verisi",
       "desc": "chobby tarafından gizlenmesi gereken mapmetadata sekmesi; ideal olarak bunu ve aşağıdaki seçenekleri baştan listelemeyerek gizlemek mümkündü, ancak o zaman SPADS mod seçeneğini ayarlamayı reddediyor"
     },
     "mapmetadata_startpos": {

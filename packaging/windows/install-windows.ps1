@@ -39,21 +39,32 @@ function Update-SpringSettings {
     if (Test-Path $Path) {
         $lines = Get-Content -Path $Path -Encoding UTF8
     }
-    $updated = $false
+    $defaults = [ordered]@{
+        "language" = "tr"
+        "language_english_unit_names" = "0"
+    }
+    $found = @{}
     $outLines = New-Object System.Collections.Generic.List[string]
     foreach ($line in $lines) {
-        if ($line -match '^\s*language\s*=') {
-            if (-not $updated) {
-                $outLines.Add("language = tr")
-                $updated = $true
+        $matched = $false
+        foreach ($key in $defaults.Keys) {
+            if ($line -match "^\s*$key\s*=") {
+                $matched = $true
+                if (-not $found.ContainsKey($key)) {
+                    $outLines.Add("$key = $($defaults[$key])")
+                    $found[$key] = $true
+                }
+                break
             }
         }
-        else {
+        if (-not $matched) {
             $outLines.Add($line)
         }
     }
-    if (-not $updated) {
-        $outLines.Add("language = tr")
+    foreach ($key in $defaults.Keys) {
+        if (-not $found.ContainsKey($key)) {
+            $outLines.Add("$key = $($defaults[$key])")
+        }
     }
     Set-Content -Path $Path -Value $outLines -Encoding UTF8
 }

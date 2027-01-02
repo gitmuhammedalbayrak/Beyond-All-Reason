@@ -63,11 +63,14 @@ var
   CfgPath: String;
   Lines: TArrayOfString;
   I: Integer;
-  Found: Boolean;
+  FoundLang: Boolean;
+  FoundEngUnits: Boolean;
   Trimmed: String;
+  KeyName: String;
 begin
   CfgPath := ExpandConstant('{app}\springsettings.cfg');
-  Found := False;
+  FoundLang := False;
+  FoundEngUnits := False;
   if FileExists(CfgPath) and LoadStringsFromFile(CfgPath, Lines) then
   begin
     for I := 0 to GetArrayLength(Lines) - 1 do
@@ -75,18 +78,29 @@ begin
       Trimmed := Lowercase(Trim(Lines[I]));
       if Pos('=', Trimmed) > 0 then
       begin
-        if Trim(Copy(Trimmed, 1, Pos('=', Trimmed) - 1)) = 'language' then
+        KeyName := Trim(Copy(Trimmed, 1, Pos('=', Trimmed) - 1));
+        if KeyName = 'language' then
         begin
           Lines[I] := 'language = tr';
-          Found := True;
+          FoundLang := True;
+        end
+        else if KeyName = 'language_english_unit_names' then
+        begin
+          Lines[I] := 'language_english_unit_names = 0';
+          FoundEngUnits := True;
         end;
       end;
     end;
   end;
-  if not Found then
+  if not FoundLang then
   begin
     SetArrayLength(Lines, GetArrayLength(Lines) + 1);
     Lines[GetArrayLength(Lines) - 1] := 'language = tr';
+  end;
+  if not FoundEngUnits then
+  begin
+    SetArrayLength(Lines, GetArrayLength(Lines) + 1);
+    Lines[GetArrayLength(Lines) - 1] := 'language_english_unit_names = 0';
   end;
   SaveStringsToFile(CfgPath, Lines, False);
 end;

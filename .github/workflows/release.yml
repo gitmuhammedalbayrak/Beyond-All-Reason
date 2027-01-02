@@ -42,7 +42,7 @@ jobs:
 
       - name: Run validation checks
         run: |
-          python3 scripts/validate_i18n.py
+          python3 scripts/validate_i18n.py --strict-untranslated
           python3 scripts/apply_localization.py --check
           python3 -m py_compile \
             scripts/apply_localization.py \
@@ -65,7 +65,8 @@ jobs:
             luaui/Widgets/locale_manager.lua \
             luaui/Widgets/tweakdefs_unit_translations.lua \
             luaui/Widgets/gui_chat.lua \
-            luaui/configs/steampunk_theme.lua
+            luaui/configs/steampunk_theme.lua \
+            modules/i18n/i18nlib/i18n/init.lua
 
       - name: Build release package
         run: bash packaging/build_package.sh --version "${{ steps.meta.outputs.version }}"

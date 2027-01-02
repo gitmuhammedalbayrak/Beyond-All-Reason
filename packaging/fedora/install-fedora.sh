@@ -179,21 +179,29 @@ if os.path.exists(cfg_path):
     with open(cfg_path, "r", encoding="utf-8", errors="replace") as fh:
         lines = fh.readlines()
 
-pattern = re.compile(r"^\s*language\s*=", re.IGNORECASE)
-updated = False
+defaults = {
+    "language": "tr",
+    "language_english_unit_names": "0",
+}
+found = set()
 out_lines = []
 for line in lines:
-    if pattern.match(line):
-        if not updated:
-            out_lines.append("language = tr\n")
-            updated = True
-    else:
+    matched_key = None
+    for key, val in defaults.items():
+        if re.match(rf"^\s*{re.escape(key)}\s*=", line, re.IGNORECASE):
+            matched_key = key
+            if key not in found:
+                out_lines.append(f"{key} = {val}\n")
+                found.add(key)
+            break
+    if matched_key is None:
         out_lines.append(line)
 
-if not updated:
-    if out_lines and not out_lines[-1].endswith("\n"):
-        out_lines[-1] += "\n"
-    out_lines.append("language = tr\n")
+for key, val in defaults.items():
+    if key not in found:
+        if out_lines and not out_lines[-1].endswith("\n"):
+            out_lines[-1] += "\n"
+        out_lines.append(f"{key} = {val}\n")
 
 with open(cfg_path, "w", encoding="utf-8") as fh:
     fh.writelines(out_lines)

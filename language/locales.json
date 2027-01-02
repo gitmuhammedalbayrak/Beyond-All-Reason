@@ -1,0 +1,55 @@
+{
+  "default_locale": "tr",
+  "fallback_locale": "en",
+  "locales": {
+    "tr": {
+      "code": "tr",
+      "name": "Turkish",
+      "native_name": "Türkçe",
+      "fallback": "en",
+      "default_english_unit_names": false
+    },
+    "en": {
+      "code": "en",
+      "name": "English",
+      "native_name": "English",
+      "fallback": "en",
+      "default_english_unit_names": false
+    },
+    "de": {
+      "code": "de",
+      "name": "German",
+      "native_name": "Deutsch",
+      "fallback": "en",
+      "default_english_unit_names": false
+    },
+    "es": {
+      "code": "es",
+      "name": "Spanish",
+      "native_name": "Español",
+      "fallback": "en",
+      "default_english_unit_names": false
+    },
+    "fr": {
+      "code": "fr",
+      "name": "French",
+      "native_name": "Français",
+      "fallback": "en",
+      "default_english_unit_names": false
+    },
+    "ru": {
+      "code": "ru",
+      "name": "Russian",
+      "native_name": "Русский",
+      "fallback": "en",
+      "default_english_unit_names": false
+    },
+    "zh": {
+      "code": "zh",
+      "name": "Chinese",
+      "native_name": "中文",
+      "fallback": "en",
+      "default_english_unit_names": false
+    }
+  }
+}

@@ -18,12 +18,14 @@ end
 local LOG_SECTION = "LocaleManager"
 local DEFAULT_LOCALE = "tr"
 local FALLBACK_LOCALE = "en"
+local LOCALE_REGISTRY_PATH = "language/locales.json"
 local MISSING_SENTINEL = "\0__BAR_TR_MISSING__\0"
 
 local i18nHelper = nil
 local listeners = {}
 local missingKeys = {}
 local loadedFlatTables = {}
+local localeRegistry = {}
 local auditReport = nil
 local auditLogged = false
 local isSwitching = false
@@ -88,6 +90,61 @@ local function refreshRmlTranslations(lang)
 		return false
 	end
 	return true
+end
+
+local function loadLocaleRegistry()
+	localeRegistry = {}
+	if not VFS or not VFS.LoadFile or not Json or not Json.decode then
+		return
+	end
+	local okRead, raw = pcall(VFS.LoadFile, LOCALE_REGISTRY_PATH)
+	if not okRead or type(raw) ~= "string" or raw == "" then
+		return
+	end
+	local okDecode, decoded = pcall(Json.decode, raw)
+	if okDecode and type(decoded) == "table" and type(decoded.locales) == "table" then
+		localeRegistry = decoded.locales
+	end
+end
+
+local function registerDiscoveredLocales()
+	loadLocaleRegistry()
+	if not BAR or not BAR.I18N then
+		return
+	end
+	if type(BAR.I18N.languages) ~= "table" then
+		BAR.I18N.languages = {}
+	end
+	for code, meta in pairs(localeRegistry) do
+		if type(code) == "string" and code ~= "" and type(meta) == "table" then
+			local label = meta.native_name or meta.name or code:upper()
+			if BAR.I18N.languages[code] == nil then
+				BAR.I18N.languages[code] = label
+			end
+		end
+	end
+	if VFS and VFS.SubDirs then
+		local ok, subDirs = pcall(VFS.SubDirs, "language")
+		if ok and type(subDirs) == "table" then
+			for i = 1, #subDirs do
+				local code = extractLocaleCode(subDirs[i])
+				if code and code ~= "" and code ~= "test_unicode" and BAR.I18N.languages[code] == nil then
+					BAR.I18N.languages[code] = code:upper()
+				end
+			end
+		end
+	end
+end
+
+local function getLocaleDisplayName(code)
+	local meta = localeRegistry[code]
+	if type(meta) == "table" and (meta.native_name or meta.name) then
+		return tostring(meta.native_name or meta.name)
+	end
+	if BAR and BAR.I18N and type(BAR.I18N.languages) == "table" and BAR.I18N.languages[code] then
+		return tostring(BAR.I18N.languages[code])
+	end
+	return tostring(code)
 end
 
 local function getAvailableLocales()
@@ -479,8 +536,15 @@ function widget:Initialize()
 		i18nHelper = helper
 	end
 
+	registerDiscoveredLocales()
+
 	if Spring.GetConfigString("language", "") == "" then
 		Spring.SetConfigString("language", DEFAULT_LOCALE)
+	end
+
+	-- Ensure localized unit names are shown by default (players may still opt in to English via Settings)
+	if Spring.GetConfigInt("language_english_unit_names", -1) == -1 then
+		Spring.SetConfigInt("language_english_unit_names", 0)
 	end
 
 	-- Ensure fallback ("en") and active locale ("tr" default) tables are loaded
@@ -553,9 +617,14 @@ function widget:TextCommand(command)
 	end
 
 	local sub = trimString(arg):lower()
-	if sub == "tr" or sub == "en" then
-		local ok = setLocale(sub)
-		echoToChat("Dil güncellendi: " .. sub .. (ok and " (tamam)" or " (kısmi hata)"))
+	if sub == "list" then
+		local avail = getAvailableLocales()
+		local parts = {}
+		for i = 1, #avail do
+			local code = avail[i]
+			parts[#parts + 1] = code .. " (" .. getLocaleDisplayName(code) .. ")"
+		end
+		echoToChat("Diller: " .. table.concat(parts, ", ") .. " | aktif: " .. getLocale())
 		return true
 	elseif sub == "reload" then
 		local current = getLocale()
@@ -582,10 +651,14 @@ function widget:TextCommand(command)
 		)
 		return true
 	elseif sub == "" then
-		echoToChat("Kullanım: /lang <tr|en|reload|audit> | aktif: " .. getLocale())
+		echoToChat("Kullanım: /lang <dil_kodu|list|reload|audit> | aktif: " .. getLocale())
+		return true
+	elseif isLocaleAvailable(sub) then
+		local ok = setLocale(sub)
+		echoToChat("Dil güncellendi: " .. sub .. " (" .. getLocaleDisplayName(sub) .. ")" .. (ok and " (tamam)" or " (kısmi hata)"))
 		return true
 	end
 
-	echoToChat("Bilinmeyen alt komut: " .. sub .. " | Kullanım: /lang <tr|en|reload|audit>")
+	echoToChat("Bilinmeyen dil/komut: " .. sub .. " | Kullanım: /lang <dil_kodu|list|reload|audit>")
 	return true
 end

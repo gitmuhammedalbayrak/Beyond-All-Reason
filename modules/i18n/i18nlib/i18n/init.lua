@@ -204,7 +204,7 @@ function i18n.translate(key, data)
 	-- if user elected to use English unit names, force `en` locale when translating a unit name
 	if
 		key:sub(1, UNIT_NAMES_PREFIX_LENGTH) == UNIT_NAMES_PREFIX
-		and Spring.GetConfigInt("language_english_unit_names", 1) == 1
+		and Spring.GetConfigInt("language_english_unit_names", 0) == 1
 	then
 		usedLocale = "en"
 	end
